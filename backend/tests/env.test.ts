@@ -11,7 +11,26 @@ describe("environment configuration", () => {
       PORT: 3001,
       LOG_LEVEL: "info",
       FRONTEND_ORIGIN: "http://localhost:5173",
+      DATABASE_URL:
+        "postgresql://finmark:replace-with-a-local-password@localhost:5432/finmark",
+      DATABASE_POOL_MAX: 10,
     });
+  });
+
+  it("rejects an invalid database URL", () => {
+    expect(() =>
+      parseEnvironment({
+        DATABASE_URL: "not-a-database-url",
+      }),
+    ).toThrowError(/DATABASE_URL/);
+  });
+
+  it("rejects an unsafe database pool size", () => {
+    expect(() =>
+      parseEnvironment({
+        DATABASE_POOL_MAX: "51",
+      }),
+    ).toThrowError(/DATABASE_POOL_MAX/);
   });
 
   it("coerces a valid port string to a number", () => {
@@ -36,5 +55,13 @@ describe("environment configuration", () => {
         FRONTEND_ORIGIN: "not-a-url",
       }),
     ).toThrowError(/FRONTEND_ORIGIN/);
+  });
+
+  it("coerces the database pool size into a number", () => {
+    const environment = parseEnvironment({
+      DATABASE_POOL_MAX: "20",
+    });
+
+    expect(environment.DATABASE_POOL_MAX).toBe(20);
   });
 });

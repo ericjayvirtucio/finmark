@@ -17,6 +17,9 @@
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "validate:frontend": "npm run typecheck --workspace @finmark/frontend && npm run lint --workspace @finmark/frontend && npm run test --workspace @finmark/frontend && npm run build --workspace @finmark/frontend",
+    "validate:backend": "npm run typecheck --workspace @finmark/backend && npm run lint --workspace @finmark/backend && npm run test --workspace @finmark/backend && npm run build --workspace @finmark/backend",
+    "validate": "npm run validate:frontend && npm run validate:backend"
   }
 }

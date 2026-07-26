@@ -2,6 +2,7 @@ import type { Server } from "node:http";
 
 import { createApp } from "./app.js";
 import { env } from "./config/env.js";
+import { closeDatabasePool } from "./database/pool.js";
 import { logger } from "./lib/logger.js";
 
 const app = createApp();
@@ -38,22 +39,36 @@ function shutdown(signal: NodeJS.Signals) {
 
   forcedShutdownTimer.unref();
 
-  server.close((error) => {
-    clearTimeout(forcedShutdownTimer);
+  server.close((serverError) => {
+    void closeDatabasePool()
+      .then(() => {
+        if (serverError) {
+          logger.error(
+            {
+              err: serverError,
+            },
+            "HTTP server failed to close",
+          );
 
-    if (error) {
-      logger.error(
-        {
-          error,
-        },
-        "HTTP server failed to close",
-      );
+          process.exitCode = 1;
+          return;
+        }
 
-      process.exitCode = 1;
-      return;
-    }
+        logger.info("HTTP server and PostgreSQL pool stopped");
+      })
+      .catch((databaseError: unknown) => {
+        logger.error(
+          {
+            err: databaseError,
+          },
+          "PostgreSQL pool failed to close",
+        );
 
-    logger.info("HTTP server stopped");
+        process.exitCode = 1;
+      })
+      .finally(() => {
+        clearTimeout(forcedShutdownTimer);
+      });
   });
 }
 
