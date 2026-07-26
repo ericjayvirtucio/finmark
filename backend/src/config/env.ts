@@ -8,21 +8,22 @@ const environmentSchema = z.object({
     .enum(["development", "test", "production"])
     .default("development"),
 
-  PORT: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(65535)
-    .default(3001),
+  PORT: z.coerce.number().int().min(1).max(65535).default(3001),
 
   LOG_LEVEL: z
     .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
     .default("info"),
 
-  FRONTEND_ORIGIN: z
+  FRONTEND_ORIGIN: z.string().url().default("http://localhost:5173"),
+
+  DATABASE_URL: z
     .string()
     .url()
-    .default("http://localhost:5173"),
+    .default(
+      "postgresql://finmark:replace-with-a-local-password@localhost:5432/finmark",
+    ),
+
+  DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
 });
 
 export function parseEnvironment(input: NodeJS.ProcessEnv) {

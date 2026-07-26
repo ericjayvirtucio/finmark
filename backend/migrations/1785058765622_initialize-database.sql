@@ -1,0 +1,10 @@
+-- Up Migration
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+CREATE SCHEMA IF NOT EXISTS app;
+
+-- Down Migration
+
+DROP SCHEMA IF EXISTS app;
+DROP EXTENSION IF EXISTS pgcrypto;
