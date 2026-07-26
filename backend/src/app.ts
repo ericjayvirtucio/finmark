@@ -6,9 +6,18 @@ import helmet from "helmet";
 import { pinoHttp } from "pino-http";
 
 import { env } from "./config/env.js";
+import { checkDatabaseConnection } from "./database/pool.js";
 import { logger } from "./lib/logger.js";
 
-export function createApp() {
+type AppDependencies = {
+  checkDatabaseConnection: () => Promise<void>;
+};
+
+const defaultDependencies: AppDependencies = {
+  checkDatabaseConnection,
+};
+
+export function createApp(dependencies: AppDependencies = defaultDependencies) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -54,6 +63,35 @@ export function createApp() {
       status: "ok",
       service: "finmark-api",
     });
+  });
+
+  app.get("/ready", async (request, response) => {
+    try {
+      await dependencies.checkDatabaseConnection();
+
+      response.status(200).json({
+        status: "ready",
+        service: "finmark-api",
+        dependencies: {
+          database: "ready",
+        },
+      });
+    } catch (error: unknown) {
+      request.log.warn(
+        {
+          err: error,
+        },
+        "PostgreSQL readiness check failed",
+      );
+
+      response.status(503).json({
+        status: "unavailable",
+        service: "finmark-api",
+        dependencies: {
+          database: "unavailable",
+        },
+      });
+    }
   });
 
   return app;
