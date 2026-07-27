@@ -11,6 +11,7 @@ These guides document FinMark’s implementation branch by branch and commit by 
 | [Frontend foundation](03-frontend-foundation.md) | `chore/frontend-foundation` | Establish the React application, backend health integration, runtime response validation, user-visible states, and automated tests |
 | [Local infrastructure and PostgreSQL foundation](04-local-infrastructure-foundation.md) | `chore/local-infrastructure-foundation` | Establish local data services, PostgreSQL pooling and migrations, database-aware readiness, graceful shutdown, and workspace validation |
 | [API error foundation](05-api-error-foundation.md) | `feat/api-error-foundation` | Establish stable error codes, safe centralized responses, request correlation, structured logging, and automated error-contract tests |
+| [Continuous integration foundation](06-ci-foundation.md) | `chore/ci-foundation` | Add automatic, read-only frontend and backend validation for pull requests and the main branch |
 
 ## Documentation standard
 
