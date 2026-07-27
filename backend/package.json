@@ -19,7 +19,9 @@
     "typecheck": "tsc --noEmit",
     "migrate:create": "dotenv -e .env -- node-pg-migrate create --migration-file-language sql",
     "migrate:up": "dotenv -e .env -- node-pg-migrate up",
-    "migrate:down": "dotenv -e .env -- node-pg-migrate down"
+    "migrate:down": "dotenv -e .env -- node-pg-migrate down",
+    "test:integration": "dotenv -e .env -- vitest run --config vitest.integration.config.ts",
+    "migrate:test:up": "dotenv -e .env -- node-pg-migrate up --database-url-var TEST_DATABASE_URL"
   },
   "dependencies": {
     "cors": "^2.8.6",
