@@ -8,6 +8,8 @@ import { pinoHttp } from "pino-http";
 import { env } from "./config/env.js";
 import { checkDatabaseConnection } from "./database/pool.js";
 import { logger } from "./lib/logger.js";
+import { errorHandler } from "./middleware/error-handler.js";
+import { notFoundHandler } from "./middleware/not-found.js";
 
 type AppDependencies = {
   checkDatabaseConnection: () => Promise<void>;
@@ -93,6 +95,9 @@ export function createApp(dependencies: AppDependencies = defaultDependencies) {
       });
     }
   });
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
 
   return app;
 }
