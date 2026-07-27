@@ -13,6 +13,7 @@ These guides document FinMark’s implementation branch by branch and commit by 
 | [API error foundation](05-api-error-foundation.md) | `feat/api-error-foundation` | Establish stable error codes, safe centralized responses, request correlation, structured logging, and automated error-contract tests |
 | [Continuous integration foundation](06-ci-foundation.md) | `chore/ci-foundation` | Add automatic, read-only frontend and backend validation for pull requests and the main branch |
 | [Tenant isolation foundation](07-tenant-isolation-foundation.md) | `feat/tenant-isolation-foundation` | Establish tenant identity, transaction-local context, PostgreSQL row-level security, restricted-role integration tests, and hosted validation |
+| [Authentication foundation](08-authentication-foundation.md) | `feat/authentication-foundation` | Establish Argon2id password verification, atomic lockout state, opaque server-side sessions, revocation, and automated PostgreSQL evidence |
 
 ## Documentation standard
 
