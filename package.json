@@ -20,6 +20,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "validate:frontend": "npm run typecheck --workspace @finmark/frontend && npm run lint --workspace @finmark/frontend && npm run test --workspace @finmark/frontend && npm run build --workspace @finmark/frontend",
     "validate:backend": "npm run typecheck --workspace @finmark/backend && npm run lint --workspace @finmark/backend && npm run test --workspace @finmark/backend && npm run build --workspace @finmark/backend",
-    "validate": "npm run validate:frontend && npm run validate:backend"
+    "validate": "npm run validate:frontend && npm run validate:backend",
+    "validate:backend:integration": "npm run migrate:test:up --workspace @finmark/backend && npm run test:integration --workspace @finmark/backend",
+    "validate:backend:full": "npm run validate:backend && npm run validate:backend:integration"
   }
 }
