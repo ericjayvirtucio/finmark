@@ -52,6 +52,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
+    env:
+      TEST_DATABASE_URL: postgresql://finmark:finmark-ci-password@localhost:5432/finmark_test
+
+    services:
+      postgres:
+        image: postgres:18.4
+        env:
+          POSTGRES_DB: finmark_test
+          POSTGRES_USER: finmark
+          POSTGRES_PASSWORD: finmark-ci-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U finmark -d finmark_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -74,5 +92,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Migrate test database
+        run: npm run migrate:test:up --workspace @finmark/backend
+
       - name: Validate backend
         run: npm run validate:backend
+
+      - name: Verify tenant isolation
+        run: npm run test:integration --workspace @finmark/backend
