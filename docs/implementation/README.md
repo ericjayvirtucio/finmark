@@ -14,6 +14,7 @@ These guides document FinMark’s implementation branch by branch and commit by 
 | [Continuous integration foundation](06-ci-foundation.md) | `chore/ci-foundation` | Add automatic, read-only frontend and backend validation for pull requests and the main branch |
 | [Tenant isolation foundation](07-tenant-isolation-foundation.md) | `feat/tenant-isolation-foundation` | Establish tenant identity, transaction-local context, PostgreSQL row-level security, restricted-role integration tests, and hosted validation |
 | [Authentication foundation](08-authentication-foundation.md) | `feat/authentication-foundation` | Establish Argon2id password verification, atomic lockout state, opaque server-side sessions, revocation, and automated PostgreSQL evidence |
+| [Authentication API](09-authentication-api.md) | `feat/authentication-api` | Expose versioned sign-in, current-session, and sign-out routes with protected cookies, safe errors, production composition, and live PostgreSQL lifecycle tests |
 
 ## Documentation standard
 
