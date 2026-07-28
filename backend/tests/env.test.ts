@@ -14,7 +14,50 @@ describe("environment configuration", () => {
       DATABASE_URL:
         "postgresql://finmark:replace-with-a-local-password@localhost:5432/finmark",
       DATABASE_POOL_MAX: 10,
+      SESSION_COOKIE_NAME: "finmark_session",
+      SESSION_COOKIE_SECURE: false,
     });
+  });
+
+  it("enables secure session cookies by default in production", () => {
+    const environment = parseEnvironment({
+      NODE_ENV: "production",
+    });
+
+    expect(environment.SESSION_COOKIE_SECURE).toBe(true);
+  });
+
+  it("allows secure session cookies during local development", () => {
+    const environment = parseEnvironment({
+      SESSION_COOKIE_SECURE: "true",
+    });
+
+    expect(environment.SESSION_COOKIE_SECURE).toBe(true);
+  });
+
+  it("rejects insecure session cookies in production", () => {
+    expect(() =>
+      parseEnvironment({
+        NODE_ENV: "production",
+        SESSION_COOKIE_SECURE: "false",
+      }),
+    ).toThrowError(/SESSION_COOKIE_SECURE/);
+  });
+
+  it("rejects an invalid session-cookie boolean", () => {
+    expect(() =>
+      parseEnvironment({
+        SESSION_COOKIE_SECURE: "yes",
+      }),
+    ).toThrowError(/SESSION_COOKIE_SECURE/);
+  });
+
+  it("rejects an invalid session-cookie name", () => {
+    expect(() =>
+      parseEnvironment({
+        SESSION_COOKIE_NAME: "invalid cookie name",
+      }),
+    ).toThrowError(/SESSION_COOKIE_NAME/);
   });
 
   it("rejects an invalid database URL", () => {
