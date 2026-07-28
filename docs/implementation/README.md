@@ -15,6 +15,7 @@ These guides document FinMark’s implementation branch by branch and commit by 
 | [Tenant isolation foundation](07-tenant-isolation-foundation.md) | `feat/tenant-isolation-foundation` | Establish tenant identity, transaction-local context, PostgreSQL row-level security, restricted-role integration tests, and hosted validation |
 | [Authentication foundation](08-authentication-foundation.md) | `feat/authentication-foundation` | Establish Argon2id password verification, atomic lockout state, opaque server-side sessions, revocation, and automated PostgreSQL evidence |
 | [Authentication API](09-authentication-api.md) | `feat/authentication-api` | Expose versioned sign-in, current-session, and sign-out routes with protected cookies, safe errors, production composition, and live PostgreSQL lifecycle tests |
+| [Request authentication](10-request-authentication.md) | `feat/request-authentication` | Resolve optional session identity once per request, protect selected routes, expose typed identity access, and reuse the middleware in the authentication API |
 
 ## Documentation standard
 
