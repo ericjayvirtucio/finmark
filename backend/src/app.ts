@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 
+import cookieParser from "cookie-parser";
 import cors from "cors";
-import express from "express";
+import express, { type Router } from "express";
 import helmet from "helmet";
 import { pinoHttp } from "pino-http";
 
@@ -13,6 +14,7 @@ import { notFoundHandler } from "./middleware/not-found.js";
 
 type AppDependencies = {
   checkDatabaseConnection: () => Promise<void>;
+  authenticationRouter?: Router;
 };
 
 const defaultDependencies: AppDependencies = {
@@ -54,11 +56,17 @@ export function createApp(dependencies: AppDependencies = defaultDependencies) {
     }),
   );
 
+  app.use(cookieParser());
+
   app.use(
     express.json({
       limit: "1mb",
     }),
   );
+
+  if (dependencies.authenticationRouter) {
+    app.use("/api/v1/auth", dependencies.authenticationRouter);
+  }
 
   app.get("/health", (_request, response) => {
     response.status(200).json({

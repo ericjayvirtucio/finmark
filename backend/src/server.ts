@@ -1,11 +1,17 @@
 import type { Server } from "node:http";
 
 import { createApp } from "./app.js";
+import { createAuthenticationModule } from "./auth/authentication-module.js";
 import { env } from "./config/env.js";
-import { closeDatabasePool } from "./database/pool.js";
+import { checkDatabaseConnection, closeDatabasePool } from "./database/pool.js";
 import { logger } from "./lib/logger.js";
 
-const app = createApp();
+const authenticationRouter = await createAuthenticationModule();
+
+const app = createApp({
+  checkDatabaseConnection,
+  authenticationRouter,
+});
 
 const server: Server = app.listen(env.PORT, () => {
   logger.info(
