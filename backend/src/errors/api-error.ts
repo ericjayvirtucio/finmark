@@ -2,6 +2,7 @@ export const apiErrorCodes = {
   invalidRequest: "INVALID_REQUEST",
   authenticationFailed: "AUTHENTICATION_FAILED",
   authenticationRequired: "AUTHENTICATION_REQUIRED",
+  tenantAccessDenied: "TENANT_ACCESS_DENIED",
   routeNotFound: "ROUTE_NOT_FOUND",
   internalError: "INTERNAL_ERROR",
 } as const;
