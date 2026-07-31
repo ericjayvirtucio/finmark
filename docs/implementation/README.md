@@ -16,6 +16,7 @@ These guides document FinMark’s implementation branch by branch and commit by 
 | [Authentication foundation](08-authentication-foundation.md) | `feat/authentication-foundation` | Establish Argon2id password verification, atomic lockout state, opaque server-side sessions, revocation, and automated PostgreSQL evidence |
 | [Authentication API](09-authentication-api.md) | `feat/authentication-api` | Expose versioned sign-in, current-session, and sign-out routes with protected cookies, safe errors, production composition, and live PostgreSQL lifecycle tests |
 | [Request authentication](10-request-authentication.md) | `feat/request-authentication` | Resolve optional session identity once per request, protect selected routes, expose typed identity access, and reuse the middleware in the authentication API |
+| [Tenant membership resolution](11-tenant-membership-resolution.md) | `feat/tenant-membership-resolution` | Verify active membership under PostgreSQL row-level security and execute tenant work in the same transaction |
 
 ## Documentation standard
 
